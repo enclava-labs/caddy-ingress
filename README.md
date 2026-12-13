@@ -31,7 +31,10 @@ bundled Go toolchain and CA store are fixed:
   for 2.11.7, bundles Go 1.27.3). `xcaddy build` compiles from the Caddy
   2.11.7 source tag inside that image.
 - `alpine:3.22` runtime stage
-  (`sha256:5291449c3df73caf6ed85e649dec1b9e818b39a5d8c871e97afc13e9cd5e8fa8`).
+  (`sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f`,
+  3.22.8). The stage runs `apk upgrade --no-cache` after its `apk add`, so the
+  image carries the 3.22 security archive of build day, not only the base
+  release.
 
 When rotating `CADDY_VERSION`, resolve the new builder digest and update
 `CADDY_BUILDER_DIGEST` in the same change:
