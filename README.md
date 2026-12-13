@@ -23,8 +23,10 @@ the encrypted `tls-state` volume.
 
 ## Base Image Provenance
 
-Both base stages are pinned by digest so rebuilds are reproducible and the
-bundled Go toolchain and CA store are fixed:
+The builder stage is pinned by digest so its build is reproducible and its
+bundled Go toolchain is fixed. The runtime stage's base is digest-pinned too,
+while its packages, the CA store included, track the 3.22 security archive at
+build time:
 
 - `caddy:${CADDY_VERSION}-builder` via `CADDY_BUILDER_DIGEST`
   (`sha256:8910fe662f448b860e8d16ef1c9a4f8946d3193bdc3e971bf0c55c9a2cf246f6`
