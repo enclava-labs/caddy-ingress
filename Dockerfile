@@ -7,8 +7,11 @@ FROM caddy:${CADDY_VERSION}-builder@${CADDY_BUILDER_DIGEST} AS builder
 
 RUN xcaddy build
 
-FROM alpine:3.22@sha256:5291449c3df73caf6ed85e649dec1b9e818b39a5d8c871e97afc13e9cd5e8fa8
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
 
+# The pinned Alpine point release still ships packages older than the
+# 3.22 security archive (openssl, busybox, musl, zlib), so upgrade what the
+# base and the list below install. One layer: add and upgrade share the index.
 RUN apk add --no-cache \
     ca-certificates \
     curl \
@@ -16,7 +19,8 @@ RUN apk add --no-cache \
     libcap \
     cryptsetup \
     tzdata \
-    wget
+    wget \
+    && apk upgrade --no-cache
 
 COPY --from=builder /usr/bin/caddy /usr/bin/caddy
 COPY enclava-wait-exec /usr/local/bin/enclava-wait-exec

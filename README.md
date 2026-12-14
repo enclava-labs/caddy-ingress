@@ -23,15 +23,20 @@ the encrypted `tls-state` volume.
 
 ## Base Image Provenance
 
-Both base stages are pinned by digest so rebuilds are reproducible and the
-bundled Go toolchain and CA store are fixed:
+The builder stage is pinned by digest so its build is reproducible and its
+bundled Go toolchain is fixed. The runtime stage's base is digest-pinned too,
+while its packages, the CA store included, track the 3.22 security archive at
+build time:
 
 - `caddy:${CADDY_VERSION}-builder` via `CADDY_BUILDER_DIGEST`
   (`sha256:8910fe662f448b860e8d16ef1c9a4f8946d3193bdc3e971bf0c55c9a2cf246f6`
   for 2.11.7, bundles Go 1.27.3). `xcaddy build` compiles from the Caddy
   2.11.7 source tag inside that image.
 - `alpine:3.22` runtime stage
-  (`sha256:5291449c3df73caf6ed85e649dec1b9e818b39a5d8c871e97afc13e9cd5e8fa8`).
+  (`sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f`,
+  3.22.8). The stage runs `apk upgrade --no-cache` after its `apk add`, so the
+  image carries the 3.22 security archive of build day, not only the base
+  release.
 
 When rotating `CADDY_VERSION`, resolve the new builder digest and update
 `CADDY_BUILDER_DIGEST` in the same change:
