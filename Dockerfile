@@ -1,7 +1,7 @@
-ARG CADDY_VERSION=2.11.7
-# Digest of caddy:${CADDY_VERSION}-builder (bundles Go 1.27.3, 2026-10-20 build);
+ARG CADDY_VERSION=2.11.9
+# Digest of caddy:${CADDY_VERSION}-builder (bundles Go 1.27.5, 2026-12-08 build);
 # rotate together with CADDY_VERSION, see README "Base image provenance".
-ARG CADDY_BUILDER_DIGEST=sha256:8910fe662f448b860e8d16ef1c9a4f8946d3193bdc3e971bf0c55c9a2cf246f6
+ARG CADDY_BUILDER_DIGEST=sha256:409a9e515de42fb07fda78ac23b0c37f75d6a039858c399cad3de5c1c97eeeeb
 
 FROM caddy:${CADDY_VERSION}-builder@${CADDY_BUILDER_DIGEST} AS builder
 
