@@ -58,6 +58,10 @@ jobs:
           cache-to: type=gha,mode=max
           provenance: true
 
+      - name: Smoke test (pull requests only)
+        if: github.event_name == 'pull_request'
+        run: scripts/smoke.sh
+
       - name: Install cosign
         if: github.event_name != 'pull_request'
         uses: sigstore/cosign-installer@v3
