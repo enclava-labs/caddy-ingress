@@ -29,9 +29,9 @@ while its packages, the CA store included, track the 3.22 security archive at
 build time:
 
 - `caddy:${CADDY_VERSION}-builder` via `CADDY_BUILDER_DIGEST`
-  (`sha256:8910fe662f448b860e8d16ef1c9a4f8946d3193bdc3e971bf0c55c9a2cf246f6`
-  for 2.11.7, bundles Go 1.27.3). `xcaddy build` compiles from the Caddy
-  2.11.7 source tag inside that image.
+  (`sha256:409a9e515de42fb07fda78ac23b0c37f75d6a039858c399cad3de5c1c97eeeeb`
+  for 2.11.9, bundles Go 1.27.5). `xcaddy build` compiles from the Caddy
+  2.11.9 source tag inside that image.
 - `alpine:3.22` runtime stage
   (`sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f`,
   3.22.8). The stage runs `apk upgrade --no-cache` after its `apk add`, so the
